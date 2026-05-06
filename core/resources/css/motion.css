@@ -1,0 +1,67 @@
+/* MOTION SYSTEM & UTILITIES */
+
+/* Lenis Smooth Scroll Setup */
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-scroll-container] { will-change: transform; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
+
+/* Magnetic Button Base */
+.magnetic-btn {
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+}
+.magnetic-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Hover Reveals */
+.hover-reveal {
+    position: relative;
+    overflow: hidden;
+}
+.hover-reveal::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.hover-reveal:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    mix-blend-mode: difference;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+}
+.custom-cursor.active {
+    width: 60px;
+    height: 60px;
+    background: transparent;
+    border: 1px solid white;
+}

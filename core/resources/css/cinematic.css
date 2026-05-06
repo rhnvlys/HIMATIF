@@ -1,0 +1,61 @@
+/* CINEMATIC & COMPOSITION SYSTEM */
+
+body {
+    background-color: #050505;
+    color: #e5e5e5;
+}
+
+::selection {
+    background: rgba(255, 255, 255, 0.99);
+    color: #050505;
+}
+
+/* Blur & Orbs */
+.ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.orb-primary { background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, rgba(16, 185, 129, 0) 70%); }
+.orb-secondary { background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, rgba(6, 182, 212, 0) 70%); }
+
+/* Layering */
+.z-foreground { z-index: 50; }
+.z-midground { z-index: 20; }
+.z-background { z-index: 10; }
+
+/* Grid Asymmetry */
+.broken-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+}
+
+/* Cinematic Whitespace */
+.spacing-massive {
+    padding-top: clamp(10rem, 20vw, 20rem);
+    padding-bottom: clamp(10rem, 20vw, 20rem);
+}
+
+/* Glass & Overlays */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Noise Texture */
+.noise-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
