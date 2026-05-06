@@ -1,0 +1,23 @@
+/* Cinematic background, hero layer styling */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #030303;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: #030303;
+    z-index: 20;
+}
+
+.ambient-light {
+    position: absolute;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    will-change: transform, opacity;
+}

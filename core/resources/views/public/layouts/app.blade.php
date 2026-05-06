@@ -1,88 +1,39 @@
 <!DOCTYPE html>
-<html lang="id" class="antialiased bg-[#050505]">
+<html lang="id" class="antialiased">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'HIMATIF - Shaping the Future')</title>
+    <title>@yield('title', 'HIMATIF - Digital Excellence')</title>
+    
+    <!-- Google Fonts for Editorial Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    
-    <style>
-        /* Global Loader Overlay */
-        #global-loader {
-            position: fixed;
-            inset: 0;
-            background: #050505;
-            z-index: 99999;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            pointer-events: none;
-        }
-        .loader-mask {
-            overflow: hidden;
-            height: max-content;
-        }
-    </style>
 </head>
-<body class="text-[#e5e5e5] overflow-x-hidden selection:bg-white selection:text-black">
+<body class="bg-[#030303] text-white overflow-x-hidden selection:bg-emerald-500 selection:text-white font-sans">
 
-    <!-- Ambient Background Noise -->
-    <div class="noise-overlay"></div>
-
-    <!-- Global Loader -->
-    <div id="global-loader">
-        <div class="loader-mask">
-            <div id="loader-text" class="text-cinematic-title font-bold tracking-tighter opacity-0">HIMATIF<span class="text-emerald-500">.</span></div>
+    <!-- Global Cinematic Loader -->
+    <div class="global-loader fixed inset-0 bg-[#030303] z-[99999] flex justify-center items-center">
+        <div class="loader-mask overflow-hidden flex flex-col items-center">
+            <div class="loader-text-split text-2xl md:text-4xl font-bold tracking-[0.2em] uppercase font-mono text-white flex">
+                HIMATIF
+            </div>
+            <div class="mt-4 w-48 h-[1px] bg-white/10 relative overflow-hidden">
+                <div class="absolute top-0 left-0 h-full bg-emerald-500 w-full origin-left animate-progress"></div>
+            </div>
         </div>
     </div>
 
     @include('public.layouts.navbar')
 
-    <!-- Smooth Scroll Wrapper -->
-    <div id="smooth-wrapper">
-        <div id="smooth-content">
-            <main class="relative z-10">
-                @yield('content')
-            </main>
-            @include('public.layouts.footer')
-        </div>
-    </div>
+    <main class="relative z-10 w-full">
+        @yield('content')
+    </main>
+
+    @include('public.layouts.footer')
 
     @stack('scripts')
-    
-    <!-- Cinematic Loader Logic -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            window.addEventListener('motion:ready', () => {
-                const tl = gsap.timeline({
-                    onComplete: () => {
-                        document.getElementById('global-loader').style.pointerEvents = 'none';
-                        window.dispatchEvent(new Event('loader:complete'));
-                    }
-                });
-
-                tl.to('#loader-text', {
-                    y: 0,
-                    opacity: 1,
-                    duration: 1,
-                    ease: 'power4.out',
-                    startAt: { y: 100 }
-                })
-                .to('#loader-text', {
-                    y: -100,
-                    opacity: 0,
-                    duration: 0.8,
-                    delay: 0.5,
-                    ease: 'power4.in'
-                })
-                .to('#global-loader', {
-                    yPercent: -100,
-                    duration: 1.2,
-                    ease: 'power4.inOut'
-                }, "-=0.3");
-            });
-        });
-    </script>
 </body>
 </html>

@@ -1,0 +1,33 @@
+.cinematic-navbar {
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+    top: 0;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    transition: padding 0.5s ease;
+}
+
+.cinematic-navbar.scrolled {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.cinematic-navbar .nav-bg {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(3, 3, 3, 0.4);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.cinematic-navbar.scrolled .nav-bg {
+    opacity: 1;
+}
+
+.inherit-text {
+    transition: color 0.5s ease;
+}

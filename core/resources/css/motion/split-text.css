@@ -1,0 +1,21 @@
+/* SplitType elements */
+.word, .char {
+    display: inline-block;
+}
+
+/* Base animations */
+@keyframes progress {
+    0% { transform: scaleX(0); }
+    50% { transform: scaleX(1); transform-origin: left; }
+    50.1% { transform-origin: right; }
+    100% { transform: scaleX(0); transform-origin: right; }
+}
+
+.animate-progress {
+    animation: progress 2s cubic-bezier(0.19, 1, 0.22, 1) infinite;
+}
+
+.hover-reveal {
+    position: relative;
+    overflow: hidden;
+}
